@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Data (too large for git — document download instructions instead)
+data/raw/
+data/processed/
+*.parquet
+*.csv
+
+# Models (too large for git — use DVC or HuggingFace Hub)
+models/artifacts/*.joblib
+models/artifacts/*.pkl
+
+# Database
+*.db
+*.sqlite
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Streamlit
+.streamlit/

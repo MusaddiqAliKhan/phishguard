@@ -1,0 +1,33 @@
+version: "3.9"
+
+services:
+  api:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY:-change-me-in-production}
+      - DEMO_USERNAME=${DEMO_USERNAME:-analyst}
+      - DEMO_PASSWORD=${DEMO_PASSWORD:-phishguard2024}
+      - DATABASE_URL=sqlite:////app/data/phishguard.db
+    volumes:
+      - ./models/artifacts:/app/models/artifacts   # Persist trained models
+      - ./data:/app/data                            # Persist database
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  dashboard:
+    build: .
+    command: streamlit run dashboard/app.py --server.port=8501 --server.address=0.0.0.0 --server.headless=true
+    ports:
+      - "8501:8501"
+    environment:
+      - DATABASE_URL=sqlite:////app/data/phishguard.db
+    volumes:
+      - ./models/artifacts:/app/models/artifacts
+      - ./data:/app/data
+    depends_on:
+      - api
